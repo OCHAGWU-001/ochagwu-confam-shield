@@ -2,7 +2,7 @@
 
 Category: Utilities + tools / Security
 Price: Free
-Identity: OCHAGWU.OCHAGWUConfamShield / Publisher CN=842A765F-A754-4A08-90F0-3826F04445FE
+Identity: OCHAGWU.ConfamShield / Publisher CN=842A765F-A754-4A08-90F0-3826F04445FE
 Privacy: https://github.com/OCHAGWU-001/ochagwu-confam-shield/blob/main/PRIVACY.md
 Support: https://github.com/OCHAGWU-001/ochagwu-confam-shield/issues
 What's new: Initial release.

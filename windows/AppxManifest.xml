@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap">
-<Identity Name="OCHAGWU.OCHAGWUConfamShield" Publisher="CN=842A765F-A754-4A08-90F0-3826F04445FE" Version="1.0.0.0" ProcessorArchitecture="x64"/>
-<Properties><DisplayName>OCHAGWU Confam Shield</DisplayName><PublisherDisplayName>OCHAGWU</PublisherDisplayName><Logo>Assets\StoreLogo.png</Logo></Properties>
+<Identity Name="OCHAGWU.ConfamShield" Publisher="CN=842A765F-A754-4A08-90F0-3826F04445FE" Version="1.0.0.0" ProcessorArchitecture="x64"/>
+<Properties><DisplayName>Confam Shield</DisplayName><PublisherDisplayName>OCHAGWU</PublisherDisplayName><Logo>Assets\StoreLogo.png</Logo></Properties>
 <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
 <Resources><Resource Language="en-us"/></Resources>
-<Applications><Application Id="OchagwuConfamShield" Executable="OchagwuConfamShield.exe" EntryPoint="Windows.FullTrustApplication"><uap:VisualElements DisplayName="OCHAGWU Confam Shield" Description="Before you send — check the account, seller, link or voice-note story in 30 seconds." BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+<Applications><Application Id="OchagwuConfamShield" Executable="OchagwuConfamShield.exe" EntryPoint="Windows.FullTrustApplication"><uap:VisualElements DisplayName="Confam Shield" Description="Before you send — check the account, seller, link or voice-note story in 30 seconds." BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
 <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square310x310Logo="Assets\Square310x310Logo.png"/>
 <uap:LockScreen Notification="badge" BadgeLogo="Assets\LockScreenLogo.png"/></uap:VisualElements></Application></Applications>
 <Capabilities><rescap:Capability Name="runFullTrust"/></Capabilities></Package>

@@ -3,7 +3,7 @@
  "name": "OCHAGWU Confam Shield",
  "short": "Confam Shield",
  "pkg": "com.ochagwu.confamshield",
- "ident": "OCHAGWU.OCHAGWUConfamShield",
+ "ident": "OCHAGWU.ConfamShield",
  "exe": "OchagwuConfamShield",
  "color": "#b91c1c",
  "color2": "#f59e0b",
