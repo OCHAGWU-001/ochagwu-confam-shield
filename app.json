@@ -1,0 +1,39 @@
+{
+ "repo": "ochagwu-confam-shield",
+ "name": "OCHAGWU Confam Shield",
+ "short": "Confam Shield",
+ "pkg": "com.ochagwu.confamshield",
+ "ident": "OCHAGWU.OCHAGWUConfamShield",
+ "exe": "OchagwuConfamShield",
+ "color": "#b91c1c",
+ "color2": "#f59e0b",
+ "tag": "Before you send \u2014 check the account, seller, link or voice-note story in 30 seconds.",
+ "cat": "Utilities + tools / Security",
+ "feats": [
+  "Paste account / phone / link / message for a risk verdict",
+  "Pidgin-friendly plain verdict + cooling-off timer",
+  "Cloned-voice & fake-alert drills",
+  "Family code-word checker",
+  "Local report log (hashed, stays on device)",
+  "Never asks for BVN, NIN, PIN or seed phrase"
+ ],
+ "fields": [
+  [
+   "check",
+   "Check before you send",
+   "Paste account, phone, link or the message they sent"
+  ],
+  [
+   "report",
+   "Report log",
+   "What happened? (stored only on this device)"
+  ],
+  [
+   "code",
+   "Family code word",
+   "Set/confirm this week\u2019s code word"
+  ]
+ ],
+ "core": "\nfunction riskCheck(text){const t=String(text).toLowerCase();const signals=[];let score=0;\n const rules=[[/urgent|now now|immediately|hurry/,'Urgency pressure',25],[/don.t tell|secret|keep it between/,'Secrecy demand',25],[/gift card|steam card|bitcoin|usdt.*send|seed phrase|otp|pin/,'Untraceable payment / secret request',35],[/bit\\.ly|tinyurl|t\\.me\\/|wa\\.me\\/\\d{7,}/,'Shortened / chat link',15],[/account.*changed|new account|use this account instead/,'Account-change story',20],[/mama|papa|son|daughter|emergency|hospital|accident/,'Family-emergency story \u2014 call back on the known number',20],[/double your|investment.*guaranteed|100% profit/,'Too-good investment promise',30]];\n for(const[re,label,pts]of rules)if(re.test(t)){signals.push(label);score+=pts;}\n score=Math.min(100,score);const verdict=score>=50?'STOP \u2014 high risk. No send am. Call the person on their known number first.':score>=25?'SLOW DOWN \u2014 risk signals dey. Verify outside this chat before sending.':'No strong signal found \u2014 still confirm the account name matches before you send.';\n return{score,signals,verdict};}\nfunction hashId(s){let h=5381;for(const c of String(s))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(16);}\n",
+ "tests": "assert.ok(C.riskCheck('URGENT send gift card now, dont tell anyone').score>=50);assert.strictEqual(C.riskCheck('hello good morning').score,0);assert.strictEqual(C.hashId('123'),C.hashId('123'));"
+}

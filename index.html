@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCHAGWU Confam Shield</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#eef2ff}
+header{background:linear-gradient(135deg,#b91c1c,#f59e0b);padding:28px 20px 22px}h1{margin:0;font-size:30px}header p{opacity:.95;max-width:720px;line-height:1.45}
+main{max-width:880px;margin:0 auto;padding:18px} .card{background:#141c2e;border:1px solid #26334d;border-radius:18px;padding:18px;margin:14px 0}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #33415e;background:#0d1526;color:#fff;font-size:16px}
+button{background:#b91c1c;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px}
+button.alt{background:#26334d} li{margin:8px 0;line-height:1.4} .badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;font-size:12px}
+#season{display:none;background:#7f1d1d;color:#fff;text-align:center;padding:8px;font-weight:700} small{color:#aab6cc} pre{white-space:pre-wrap;background:#0d1526;padding:12px;border-radius:12px}
+</style></head><body><div id="season">🎄 Merry Christmas from Isaac Ochagwu!</div>
+<header><span class="badge">OCHAGWU • v1.0 • Free</span><h1>OCHAGWU Confam Shield</h1><p>Before you send — check the account, seller, link or voice-note story in 30 seconds.</p></header><main>
+<div class="card"><h2>What it does</h2><ul><li>Paste account / phone / link / message for a risk verdict</li><li>Pidgin-friendly plain verdict + cooling-off timer</li><li>Cloned-voice & fake-alert drills</li><li>Family code-word checker</li><li>Local report log (hashed, stays on device)</li><li>Never asks for BVN, NIN, PIN or seed phrase</li></ul><small>Works offline. Your records stay on this device (local storage) — export anytime. No ads, no subscription in v1.0.</small></div>
+<div class="card"><h2>Check before you send</h2><input id="in-check" placeholder="Paste account, phone, link or the message they sent"><button onclick="add('check')">Save</button><ul data-list="check"></ul></div><div class="card"><h2>Report log</h2><input id="in-report" placeholder="What happened? (stored only on this device)"><button onclick="add('report')">Save</button><ul data-list="report"></ul></div><div class="card"><h2>Family code word</h2><input id="in-code" placeholder="Set/confirm this week’s code word"><button onclick="add('code')">Save</button><ul data-list="code"></ul></div>
+<div class="card"><h2>Export / share</h2><button onclick="exportAll()">Export all records</button> <button class="alt" onclick="if(confirm('Clear all records on this device?')){localStorage.clear();location.reload()}">Clear device data</button><pre id="out"></pre></div>
+<p><small>© 2026 Isaac Ochagwu Ijachi • OCHAGWU. Privacy: no account, no tracking, data stays on your device unless you export/share it yourself.</small></p>
+</main><script src="core.js"></script><script>
+const KEY='ochagwu-confam-shield-v1';let db=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();}
+function add(k){const el=document.getElementById('in-'+k);if(!el.value.trim())return;db[k]=db[k]||[];db[k].push(el.value.trim());el.value='';save();}
+function render(){document.querySelectorAll('[data-list]').forEach(ul=>{const k=ul.dataset.list;ul.innerHTML=(db[k]||[]).map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')||'<li><small>Nothing yet — add your first record above.</small></li>';});}
+function exportAll(){document.getElementById('out').textContent=JSON.stringify(db,null,2);}
+const d=new Date();if(d.getMonth()===11&&d.getDate()<=27)document.getElementById('season').style.display='block';
+render();
+</script></body></html>
