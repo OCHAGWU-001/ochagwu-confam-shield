@@ -12,4 +12,10 @@ assert.ok(/STOP/.test(max.verdict));
 assert.ok(/SLOW DOWN/.test(C.riskCheck('this is urgent').verdict));
 assert.notStrictEqual(C.hashId('123'),C.hashId('124'));
 assert.ok(/^[0-9a-f]+$/.test(C.hashId('')));
-console.log('ALL TESTS PASS (13 assertions)');
+// Edge cases (25 Dec 2026): common phrasing variants must not slip past.
+assert.ok(C.riskCheck('dont tell anyone about this').signals.includes('Secrecy demand'));
+assert.ok(C.riskCheck('do not tell your family').signals.includes('Secrecy demand'));
+assert.ok(C.riskCheck('please send 50 USDT to this wallet').score>=35);
+assert.ok(C.riskCheck('share your recovery phrase / private key').score>=35);
+assert.strictEqual(C.riskCheck('USDT price don rise today').score,0); // mere mention is not a send request
+console.log('ALL TESTS PASS (18 assertions)');
