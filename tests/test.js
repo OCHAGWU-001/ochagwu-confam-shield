@@ -18,4 +18,10 @@ assert.ok(C.riskCheck('do not tell your family').signals.includes('Secrecy deman
 assert.ok(C.riskCheck('please send 50 USDT to this wallet').score>=35);
 assert.ok(C.riskCheck('share your recovery phrase / private key').score>=35);
 assert.strictEqual(C.riskCheck('USDT price don rise today').score,0); // mere mention is not a send request
-console.log('ALL TESTS PASS (18 assertions)');
+// Edge cases (26 Dec 2026): hyphenated/joined spellings and "tell no one" must not slip past.
+assert.ok(C.riskCheck('buy a gift-card please').score>=35);
+assert.ok(C.riskCheck('buy a giftcard please').score>=35);
+assert.ok(C.riskCheck('send your seed-phrase now').score>=35);
+assert.ok(C.riskCheck('tell no one about this').signals.includes('Secrecy demand'));
+assert.strictEqual(C.riskCheck('a gift cardigan for winter').score,0); // "cardigan" is not a card
+console.log('ALL TESTS PASS (23 assertions)');
